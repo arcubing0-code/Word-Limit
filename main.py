@@ -1,11 +1,20 @@
 import discord
 import os
+from flask import Flask
+from threading import Thread
+app = Flask('')
+@app.route('/')
+def home():
+    return "Bot is online!"
+def run_web():
+    app.run(host='0.0.0.0', port=10000)
+Thread(target=run_web, daemon=True).start()
 from discord.ext import commands
 import datetime
 from collections import defaultdict
 
-LIMIT_PER_DAY = 5
-WORDS = ["didy", "hello", "bruh"]
+LIMIT_PER_DAY = 10
+WORDS = ["didy"]
 
 OWNER_ID = 1250319757698269288
 
